@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover-16x9.jpg" alt="prompt-prompter-dd — Your Prompts Favourite Prompter - Intelligent prompt debugger with Datadog observability. AI that optimizes AI." width="100%" />
+</p>
+
 # Prompt-Prompter - your prompts favourite prompter
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
