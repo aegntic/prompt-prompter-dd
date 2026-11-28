@@ -12,10 +12,10 @@
 
 > **"Crafting perfect prompts, effortlessly – AI that optimizes AI."**
 
-[![CI/CD Pipeline](https://github.com/aegntic/prompt-prompter/actions/workflows/ci.yml/badge.svg)](https://github.com/aegntic/prompt-prompter/actions)
+[![CI/CD Pipeline](https://github.com/aegntic/prompt-prompter-dd/actions/workflows/ci.yml/badge.svg)](https://github.com/aegntic/prompt-prompter-dd/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![React](https://img.shields.io/badge/React-18-61DAFB)](https://react.dev/)
+[![React](https://img.shields.io/badge/React-19-61DAFB)](https://react.dev/)
 [![uv](https://img.shields.io/badge/uv-managed-blueviolet)](https://github.com/astral-sh/uv)
 [![Datadog](https://img.shields.io/badge/Datadog-monitored-632CA6)](https://www.datadoghq.com/)
 
@@ -34,7 +34,7 @@
 ## Features
 
 - **Gemini 3.0 Integration** – Cutting-edge Vertex AI LLM calls
-- **SolidJS Frontend** – Ultra-performant, reactive UI built with **Bun**
+- **React 19 Frontend** – Ultra-performant, reactive UI built with **Vite** (Docker build runs via **Bun**)
 - **Real-time Metrics** – Accuracy, tokens, latency, cost streamed to Datadog
 - **Auto-Optimization** – Prompts below 80% accuracy are automatically improved
 - **3+ Monitor Rules** – Accuracy, tokens, latency alerts with incident creation
@@ -50,12 +50,12 @@ graph TD
     
     subgraph "Prompt Prompter Service"
         FastAPI[FastAPI Backend]
-        SolidJS[SolidJS Frontend (Static)]
+        React[React 19 Frontend (Static)]
         Bun[Bun Runtime (Build)]
     end
     
     CloudRun --> FastAPI
-    FastAPI -->|Serve| SolidJS
+    FastAPI -->|Serve| React
     
     FastAPI -->|LLM Calls| VertexAI[Vertex AI (Gemini 3.0)]
     FastAPI -->|Telemetry| Datadog[Datadog]
@@ -257,13 +257,13 @@ uv run pre-commit run --all-files
 ## Project Structure
 
 ```
-prompt-prompter/
+prompt-prompter-dd/
 ├── app.py              # FastAPI main application (serves Frontend)
 ├── backend/            # Backend logic
 │   ├── prompt_engine.py # Gemini 3.0 integration & evaluation
 │   ├── models.py       # Pydantic request/response models
 │   └── config.py       # Settings from environment
-├── frontend/           # SolidJS + TypeScript UI
+├── frontend/           # React + TypeScript UI
 │   ├── App.tsx         # Main Component
 │   ├── components/     # UI components
 │   ├── services/       # API client
