@@ -71,6 +71,21 @@ graph TD
     Datadog --> Metrics
 ```
 
+## 🗺 Code Map
+
+| Feature | Backend | Frontend | Tests |
+| --- | --- | --- | --- |
+| Prompt execution (Vertex AI Gemini) | [`backend/prompt_engine.py`](backend/prompt_engine.py) — `PromptEngine.execute_prompt` / `evaluate_response` | [`frontend/services/geminiService.ts`](frontend/services/geminiService.ts) → [`apiService.ts`](frontend/services/apiService.ts) | [`tests/test_engine.py`](tests/test_engine.py) |
+| Response analysis (accuracy, hallucination risk, similarity, cost) | `prompt_engine.py` — `_evaluate_prompt_quality`, `_check_hallucination`, `calculate_cost` | [`frontend/components/AnalysisDisplay.tsx`](frontend/components/AnalysisDisplay.tsx) | `tests/test_engine.py` |
+| Auto-optimization when accuracy falls below the threshold (default 0.8, [`backend/config.py`](backend/config.py)) | `prompt_engine.py` — `optimize_prompt` | rendered in `AnalysisDisplay.tsx` | `tests/test_engine.py` |
+| REST API & static frontend serving (`/analyze`, `/api/analyze`, `/health`) | [`backend/app.py`](backend/app.py) · [`backend/models.py`](backend/models.py) | [`frontend/services/apiService.ts`](frontend/services/apiService.ts) | [`tests/test_api.py`](tests/test_api.py) |
+| Datadog telemetry (DogStatsD metrics, events, APM tracer) | `backend/app.py` — `dd_initialize` / `statsd` | [`frontend/services/datadogService.ts`](frontend/services/datadogService.ts) | — |
+| Monitors, SLOs and the embedded dashboard | [`datadog-config/monitors.json`](datadog-config/monitors.json) · [`slos.json`](datadog-config/slos.json) · [`dashboard.json`](datadog-config/dashboard.json) | [`frontend/components/MetricsTab.tsx`](frontend/components/MetricsTab.tsx) (iframe URL served by `/api/config`) | — |
+| Prompt template library (localStorage) | — | [`frontend/components/TemplateManager.tsx`](frontend/components/TemplateManager.tsx) + [`frontend/constants.tsx`](frontend/constants.tsx) | — |
+| App shell and tab state | — | [`frontend/App.tsx`](frontend/App.tsx) · [`frontend/types.ts`](frontend/types.ts) | — |
+| Load testing that trips the monitors | [`traffic_gen.py`](traffic_gen.py) · [`backfill_traffic.py`](backfill_traffic.py) | — | — |
+| Deployment (Cloud Run, Datadog agent, CI) | [`Dockerfile`](Dockerfile) · [`docker-compose.yml`](docker-compose.yml) · [`service.yaml`](service.yaml) | [`frontend/vite.config.ts`](frontend/vite.config.ts) | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+
 ## Quick Start
 
 ### Prerequisites
